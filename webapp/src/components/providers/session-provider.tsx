@@ -1,0 +1,18 @@
+"use client";
+
+import { SessionProvider as NextAuthSessionProvider } from "next-auth/react";
+import type { Session } from "next-auth";
+
+type Props = {
+  session: Session | null;
+  children: React.ReactNode;
+};
+
+export function SessionProvider({ session, children }: Props) {
+  return (
+    <NextAuthSessionProvider session={session}>
+      {children}
+    </NextAuthSessionProvider>
+  );
+}
+
